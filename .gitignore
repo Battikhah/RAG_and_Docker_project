@@ -1,0 +1,47 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+*.egg-info/
+
+# Jupyter/IPython
+.ipynb_checkpoints/
+
+# Local app/runtime data
+qdrant_storage/
+storage/
+data/
+tmp/
+temp/
+
+# Logs
+*.log
+logs/
+
+# Docker/local override files
+compose.override.yml
+docker-compose.override.yml
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.vscode/
+!.vscode/settings.json

@@ -1,0 +1,27 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: qdrant_rage
+    ports:
+      - "6333:6333" # qdrants default port
+      - "6334:6334" # qdrants default port for gRPC
+    volumes:
+      - qdrant_data:/qdrant/storage
+    environment:
+      - ${QDRANT_API_KEY} # Set the API key for qdrant
+
+  rag_app:
+    build: .
+    container_name: rag_app
+    ports:
+      - "8000:8000" # RAG app on port 8000
+    depends_on:
+      - qdrant # RAG app starts after qdrant is ready
+    environment:
+      - QDRANT_URL=http://qdrant:6333 # communication port for qdrant
+    env_file:
+      - .env # loads .env from local
+      # .env contains the API keys for both qdrant and OpenAI
+
+volumes:
+  qdrant_data: # volume for qdrant data persistence
